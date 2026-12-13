@@ -1,0 +1,421 @@
+{
+  "description": "32 cặp bài báo gắn nhãn để hiệu chỉnh ngưỡng tương đồng gom nhóm sự kiện (gồm Việt-Anh, cùng chủ đề khác sự kiện, cùng sự kiện diễn đạt khác).",
+  "pairs": [
+    {
+      "id": "pair_01",
+      "label": "same_event",
+      "category": "vi_en_cross_lingual",
+      "article_a": {
+        "title": "WHO cảnh báo nguy cơ bùng phát cúm mùa chủng mới tại khu vực Tây Thái Bình Dương",
+        "summary": "Tổ chức Y tế Thế giới kêu gọi các quốc gia tăng cường giám sát dịch tễ và tiêm phòng trước mùa đông."
+      },
+      "article_b": {
+        "title": "WHO urges heightened influenza surveillance across Western Pacific ahead of winter surge",
+        "summary": "The World Health Organization advised member states to expand flu vaccination and lab tracking for emerging strains."
+      }
+    },
+    {
+      "id": "pair_02",
+      "label": "same_event",
+      "category": "vi_en_cross_lingual",
+      "article_a": {
+        "title": "Cục Dự trữ Liên bang Mỹ giữ nguyên lãi suất cơ bản ở mức 4,25%-4,5%",
+        "summary": "Fed quyết định tạm dừng điều chỉnh lãi suất để theo dõi thêm dữ liệu lạm phát và thị trường lao động."
+      },
+      "article_b": {
+        "title": "Federal Reserve holds benchmark interest rate steady at 4.25% to 4.5%",
+        "summary": "Central bank policymakers cited sticky inflation and resilient hiring in keeping rates unchanged."
+      }
+    },
+    {
+      "id": "pair_03",
+      "label": "same_event",
+      "category": "vi_en_cross_lingual",
+      "article_a": {
+        "title": "EU thông qua quy định mới siết chặt an toàn đối với mô hình AI nền tảng",
+        "summary": "Các nhà phát triển mô hình trí tuệ nhân tạo quy mô lớn phải công bố báo cáo kiểm thử rủi ro và dữ liệu huấn luyện."
+      },
+      "article_b": {
+        "title": "European Union adopts stricter safety and transparency rules for foundation AI models",
+        "summary": "Tech firms deploying large general-purpose AI systems in Europe must submit risk evaluations and training summaries."
+      }
+    },
+    {
+      "id": "pair_04",
+      "label": "same_event",
+      "category": "vi_en_cross_lingual",
+      "article_a": {
+        "title": "Tạp chí Nature công bố pin thể rắn mới đạt mật độ năng lượng cao hơn 40%",
+        "summary": "Nhóm nghiên cứu vật liệu phát triển điện cực gốm giúp giảm nguy cơ cháy nổ và kéo dài tuổi thọ pin xe điện."
+      },
+      "article_b": {
+        "title": "Solid-state battery design published in Nature boosts energy density by 40%",
+        "summary": "Researchers demonstrated a ceramic electrolyte cell that improves EV battery safety and cycle life."
+      }
+    },
+    {
+      "id": "pair_05",
+      "label": "same_event",
+      "category": "vi_en_cross_lingual",
+      "article_a": {
+        "title": "NASA lùi lịch phóng tàu thăm dò mặt trăng băng Europa sang tháng tới do thời tiết",
+        "summary": "Điều kiện gió tầng cao tại Trung tâm Vũ trụ Kennedy khiến đội ngũ kỹ thuật hoãn kế hoạch phóng 3 tuần."
+      },
+      "article_b": {
+        "title": "NASA postpones Europa icy moon probe launch by three weeks due to upper-level winds",
+        "summary": "Mission managers at Kennedy Space Center delayed liftoff to ensure safe launch weather conditions."
+      }
+    },
+    {
+      "id": "pair_06",
+      "label": "same_event",
+      "category": "vi_en_cross_lingual",
+      "article_a": {
+        "title": "Giá dầu Brent vượt 82 USD mỗi thùng sau gián đoạn vận tải qua Biển Đỏ",
+        "summary": "Nhiều tàu chở dầu phải chuyển hướng đi vòng qua mũi Hảo Vọng làm tăng chi phí vận chuyển."
+      },
+      "article_b": {
+        "title": "Brent crude rises past $82 a barrel amid Red Sea shipping disruptions",
+        "summary": "Tankers rerouting around southern Africa have added freight delays and lifted global oil prices."
+      }
+    },
+    {
+      "id": "pair_07",
+      "label": "same_event",
+      "category": "vi_en_cross_lingual",
+      "article_a": {
+        "title": "Hội nghị khí hậu COP đạt thỏa thuận quỹ hỗ trợ chuyển dịch năng lượng sạch",
+        "summary": "Các nước phát triển cam kết đóng góp 120 tỷ USD mỗi năm cho hạ tầng điện tái tạo tại các nền kinh tế đang phát triển."
+      },
+      "article_b": {
+        "title": "COP climate talks seal $120B annual clean energy transition fund deal",
+        "summary": "Wealthy nations agreed to mobilize yearly financing for renewable grids in developing countries."
+      }
+    },
+    {
+      "id": "pair_08",
+      "label": "same_event",
+      "category": "vi_en_cross_lingual",
+      "article_a": {
+        "title": "Hãng hàng không mở rộng kiểm tra động cơ phản lực thế hệ mới sau cảnh báo an toàn",
+        "summary": "Cơ quan an toàn hàng không yêu cầu kiểm tra định kỳ cánh tuabin trên hơn 300 máy bay thân hẹp."
+      },
+      "article_b": {
+        "title": "Aviation regulators order inspections on over 300 narrowbody jet engines",
+        "summary": "Airlines must conduct early turbine blade checks following a safety directive on next-gen engines."
+      }
+    },
+    {
+      "id": "pair_09",
+      "label": "same_event",
+      "category": "same_event_rephrased",
+      "article_a": {
+        "title": "Bộ Giáo dục và Đào tạo công bố phương án thi tốt nghiệp THPT mới từ năm 2027",
+        "summary": "Thí sinh sẽ thi 4 môn gồm Toán, Ngữ văn và 2 môn tự chọn, tăng tỷ trọng câu hỏi vận dụng thực tế."
+      },
+      "article_b": {
+        "title": "Thay đổi cấu trúc kỳ thi tốt nghiệp THPT áp dụng từ khóa 2027",
+        "summary": "Theo quy chế mới ban hành, học sinh lớp 12 dự thi hai môn bắt buộc cùng hai môn lựa chọn theo tổ hợp."
+      }
+    },
+    {
+      "id": "pair_10",
+      "label": "same_event",
+      "category": "same_event_rephrased",
+      "article_a": {
+        "title": "Ngân hàng Nhà nước điều hành tỷ giá trung tâm ổn định cuối năm",
+        "summary": "Nhà điều hành phát hành tín phiếu kỳ hạn ngắn nhằm cân bằng thanh khoản liên ngân hàng và kiểm soát áp lực tỷ giá."
+      },
+      "article_b": {
+        "title": "Thanh khoản hệ thống ngân hàng được điều tiết qua kênh tín phiếu",
+        "summary": "Động thái hút ròng ngắn hạn trên thị trường mở giúp hạ nhiệt biến động USD/VND trong tuần."
+      }
+    },
+    {
+      "id": "pair_11",
+      "label": "same_event",
+      "category": "same_event_rephrased",
+      "article_a": {
+        "title": "TP.HCM thông xe nhánh cầu vượt nút giao An Phú giảm ùn tắc cửa ngõ phía Đông",
+        "summary": "Hạng mục cầu vượt đầu tiên tại dự án nút giao 3 tầng chính thức phục vụ xe hướng về cao tốc Long Thành."
+      },
+      "article_b": {
+        "title": "Đưa vào khai thác cầu vượt tại cửa ngõ cao tốc TP.HCM - Long Thành",
+        "summary": "Người dân đi qua nút giao An Phú bắt đầu lưu thông qua nhánh cầu mới hoàn thiện sáng nay."
+      }
+    },
+    {
+      "id": "pair_12",
+      "label": "same_event",
+      "category": "same_event_rephrased",
+      "article_a": {
+        "title": "Phát hiện lỗ hổng nghiêm trọng trong trình duyệt mã nguồn mở phổ biến",
+        "summary": "Bản vá bảo mật khẩn cấp được phát hành cho lỗ hổng tràn bộ đệm đang bị khai thác ngoài thực tế."
+      },
+      "article_b": {
+        "title": "Người dùng được khuyến cáo cập nhật trình duyệt ngay để vá lỗi zero-day",
+        "summary": "Lỗ hổng thực thi mã từ xa vừa được ghi nhận có mã khai thác hoạt động và đã có bản sửa lỗi."
+      }
+    },
+    {
+      "id": "pair_13",
+      "label": "same_event",
+      "category": "repost_wire",
+      "article_a": {
+        "title": "Xuất khẩu thủy sản Việt Nam tăng 14% trong quý IV nhờ thị trường châu Âu phục hồi",
+        "summary": "Theo số liệu hiệp hội chế biến xuất khẩu, đơn hàng tôm và cá tra tăng mạnh dịp cuối năm."
+      },
+      "article_b": {
+        "title": "Đơn hàng tôm và cá tra tăng mạnh giúp xuất khẩu thủy sản quý IV tăng 14%",
+        "summary": "Nhu cầu tiêu thụ tại châu Âu cải thiện đóng góp lớn vào đà tăng trưởng ngành thủy sản."
+      }
+    },
+    {
+      "id": "pair_14",
+      "label": "same_event",
+      "category": "same_event_rephrased",
+      "article_a": {
+        "title": "Thử nghiệm lâm sàng giai đoạn 3 vaccine sốt xuất huyết thế hệ mới đạt hiệu quả 81%",
+        "summary": "Nghiên cứu theo dõi trên 18.000 tình nguyện viên cho thấy mức giảm rõ rệt số ca nhập viện."
+      },
+      "article_b": {
+        "title": "New dengue vaccine shows 81% efficacy in Phase 3 trial across 18,000 volunteers",
+        "summary": "Clinical data published this week indicates strong protection against severe hospitalization."
+      }
+    },
+    {
+      "id": "pair_15",
+      "label": "same_event",
+      "category": "same_event_rephrased",
+      "article_a": {
+        "title": "Tuyến đường sắt đô thị số 1 Bến Thành - Suối Tiên điều chỉnh tăng tần suất giờ cao điểm",
+        "summary": "Đơn vị vận hành rút ngắn giãn cách xuống còn 6 phút mỗi chuyến để đáp ứng nhu cầu đi lại."
+      },
+      "article_b": {
+        "title": "Metro Bến Thành - Suối Tiên chạy 6 phút/chuyến vào khung giờ cao điểm",
+        "summary": "Lượng hành khách tăng cao khiến tuyến metro số 1 tăng thêm lượt tàu sáng và chiều."
+      }
+    },
+    {
+      "id": "pair_16",
+      "label": "same_event",
+      "category": "vi_en_cross_lingual",
+      "article_a": {
+        "title": "Nhật Bản đưa nhà máy điện hạt nhân Kashiwazaki vào kiểm tra an toàn giai đoạn cuối",
+        "summary": "Cơ quan quản lý hạt nhân Nhật Bản đánh giá các hạng mục chống động đất trước khi cấp phép tái khởi động."
+      },
+      "article_b": {
+        "title": "Japan enters final safety inspection phase for Kashiwazaki nuclear plant restart",
+        "summary": "Nuclear regulators are reviewing seismic upgrades before authorizing reactor operations."
+      }
+    },
+    {
+      "id": "pair_17",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "OpenAI phát hành công cụ kiểm thử an toàn mã nguồn mở cho nhà phát triển",
+        "summary": "Bộ công cụ giúp đánh giá khả năng mô hình ngôn ngữ tạo mã lỗi hoặc rò rỉ dữ liệu."
+      },
+      "article_b": {
+        "title": "Anthropic mở rộng trung tâm nghiên cứu AI mới tại châu Âu với 200 kỹ sư",
+        "summary": "Công ty tập trung tuyển dụng chuyên gia hạ tầng và tuân thủ quy định tại Dublin và London."
+      }
+    },
+    {
+      "id": "pair_18",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "WHO cảnh báo dịch tả bùng phát tại một số tỉnh miền đông châu Phi sau lũ lụt",
+        "summary": "Thiếu nước sạch và cơ sở y tế bị hư hại khiến số ca nhiễm tăng nhanh trong hai tuần qua."
+      },
+      "article_b": {
+        "title": "Bộ Y tế khuyến cáo phòng bệnh sốt xuất huyết khi thời tiết ẩm kéo dài",
+        "summary": "Các địa phương cần diệt lăng quăng và xử lý điểm nước đọng để ngăn ổ dịch mới."
+      }
+    },
+    {
+      "id": "pair_19",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Ngân hàng Trung ương châu Âu cắt giảm lãi suất điều hành thêm 0,25 điểm phần trăm",
+        "summary": "ECB hạ lãi suất nhằm hỗ trợ tăng trưởng khu vực đồng euro đang chững lại."
+      },
+      "article_b": {
+        "title": "Ngân hàng Nhật Bản nâng dự báo lạm phát năm tài khóa 2027 lên 2,3%",
+        "summary": "BoJ giữ nguyên chính sách hiện tại nhưng để ngỏ khả năng điều chỉnh nếu tiền lương tăng mạnh."
+      }
+    },
+    {
+      "id": "pair_20",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "SpaceX phóng thành công chùm vệ tinh viễn thông quỹ đạo thấp từ Florida",
+        "summary": "Tên lửa đẩy Falcon 9 hạ cánh an toàn trên tàu không người lái ngoài khơi Đại Tây Dương."
+      },
+      "article_b": {
+        "title": "Kính viễn vọng James Webb phát hiện dấu hiệu khí quyển giàu carbon trên ngoại hành tinh xa",
+        "summary": "Dữ liệu quang phổ hồng ngoại mở ra hướng nghiên cứu mới về cấu tạo hành tinh đá."
+      }
+    },
+    {
+      "id": "pair_21",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Hà Nội thí điểm làn đường riêng cho xe buýt điện tại khu vực nội đô",
+        "summary": "Tuyến thí điểm dài 6 km kỳ vọng rút ngắn thời gian di chuyển của hành khách giờ cao điểm."
+      },
+      "article_b": {
+        "title": "Đà Nẵng đầu tư nâng cấp hệ thống đèn tín hiệu giao thông thông minh bằng camera AI",
+        "summary": "Phần mềm tự động điều chỉnh chu kỳ đèn xanh theo lưu lượng thực tế tại 45 nút giao."
+      }
+    },
+    {
+      "id": "pair_22",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Giá vàng thế giới giảm nhẹ khi đồng USD phục hồi sau báo cáo việc làm Mỹ",
+        "summary": "Giới đầu tư điều chỉnh kỳ vọng cắt giảm lãi suất khiến kim loại quý chịu áp lực bán."
+      },
+      "article_b": {
+        "title": "Thị trường chứng khoán Việt Nam tăng điểm nhờ nhóm cổ phiếu ngân hàng và cảng biển",
+        "summary": "VN-Index đóng cửa tăng 12 điểm với thanh khoản cải thiện trên sàn HOSE."
+      }
+    },
+    {
+      "id": "pair_23",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Trường Đại học Bách khoa công bố học bổng toàn phần cho ngành vi mạch bán dẫn",
+        "summary": "Chương trình tài trợ 100 suất học bổng cho sinh viên đạt giải quốc gia năm học mới."
+      },
+      "article_b": {
+        "title": "Sở Giáo dục TP.HCM công bố lịch nghỉ Tết Nguyên đán cho học sinh các cấp",
+        "summary": "Học sinh phổ thông tại thành phố dự kiến nghỉ 11 ngày liên tục theo kế hoạch năm học."
+      }
+    },
+    {
+      "id": "pair_24",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Apple ra mắt chip M5 sản xuất trên tiến trình 2nm cho dòng máy trạm",
+        "summary": "Bộ xử lý mới tập trung vào băng thông bộ nhớ hợp nhất và tác vụ đồ họa chuyên sâu."
+      },
+      "article_b": {
+        "title": "Google cập nhật tính năng dịch ngoại tuyến nâng cao cho điện thoại Pixel",
+        "summary": "Bản cập nhật phần mềm tháng 12 hỗ trợ thêm 15 cặp ngôn ngữ không cần kết nối mạng."
+      }
+    },
+    {
+      "id": "pair_25",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Nghiên cứu mới trên Science lý giải cơ chế di cư của cá voi xanh ở Nam Đại Dương",
+        "summary": "Dữ liệu vệ tinh suốt 10 năm cho thấy cá voi điều chỉnh lộ trình theo nhiệt độ tầng nước."
+      },
+      "article_b": {
+        "title": "Các nhà khảo cổ tìm thấy khu định cư cổ đại 4.000 năm tuổi dưới lòng sông ở Thổ Nhĩ Kỳ",
+        "summary": "Hiện vật gốm và công cụ đồng hé lộ tuyến giao thương thời kỳ đồ đồng."
+      }
+    },
+    {
+      "id": "pair_26",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Chính phủ ban hành nghị định mới về hóa đơn điện tử trong thương mại xuyên biên giới",
+        "summary": "Các sàn thương mại điện tử có trách nhiệm kê khai và khấu trừ thuế thay người bán từ quý II."
+      },
+      "article_b": {
+        "title": "Bộ Nông nghiệp đề xuất gói tín dụng ưu đãi cho vùng trồng lúa phát thải thấp ở ĐBSCL",
+        "summary": "Khoản vay hỗ trợ hợp tác xã đầu tư máy sạ cụm và hệ thống tưới tiết kiệm nước."
+      }
+    },
+    {
+      "id": "pair_27",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Hacker News discusses critical Linux kernel scheduling regression in 6.12 release",
+        "summary": "Developers benchmarked latency spikes on multi-socket servers and submitted a patch."
+      },
+      "article_b": {
+        "title": "Mozilla expands memory safety rewrite of media decoders in Firefox",
+        "summary": "Replacing legacy C++ components with Rust reduced crash rates in nightly builds."
+      }
+    },
+    {
+      "id": "pair_28",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Bão lớn gây ngập lụt nhiều tuyến đường ven biển miền Trung Philippines",
+        "summary": "Hơn 50.000 người dân được sơ tán khẩn cấp đến nơi trú ẩn an toàn trước khi bão đổ bộ."
+      },
+      "article_b": {
+        "title": "Miền Bắc Việt Nam đón đợt không khí lạnh tăng cường khiến nền nhiệt giảm sâu",
+        "summary": "Vùng núi cao có nơi dưới 8 độ C vào ban đêm và sáng sớm trong ba ngày tới."
+      }
+    },
+    {
+      "id": "pair_29",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Bệnh viện Bạch Mai khánh thành trung tâm hồi sức tích cực ứng dụng theo dõi từ xa",
+        "summary": "Hệ thống giúp hội chẩn trực tuyến các ca bệnh nặng với bệnh viện tuyến tỉnh."
+      },
+      "article_b": {
+        "title": "FDA approves first non-opioid pain medication targeting sodium channels",
+        "summary": "Clinical trials demonstrated moderate-to-severe acute pain relief without addiction risk."
+      }
+    },
+    {
+      "id": "pair_30",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Tăng trưởng GDP quý IV của Hàn Quốc chậm lại do xuất khẩu ô tô giảm",
+        "summary": "Ngân hàng Trung ương Hàn Quốc cho biết tiêu dùng nội địa vẫn duy trì ổn định."
+      },
+      "article_b": {
+        "title": "Lạm phát khu vực đồng euro nhích lên 2,2% trong tháng 11 theo số liệu Eurostat",
+        "summary": "Giá dịch vụ tăng nhẹ bù đắp cho đà giảm của chi phí năng lượng."
+      }
+    },
+    {
+      "id": "pair_31",
+      "label": "same_event",
+      "category": "vi_en_cross_lingual",
+      "article_a": {
+        "title": "Meta bị phạt gần 800 triệu euro tại châu Âu vì liên kết dịch vụ rao vặt với mạng xã hội",
+        "summary": "Ủy ban châu Âu kết luận doanh nghiệp lạm dụng vị thế thống lĩnh trên thị trường quảng cáo trực tuyến."
+      },
+      "article_b": {
+        "title": "EU fines Meta nearly 800M euros over Facebook Marketplace antitrust practices",
+        "summary": "European regulators ruled that tying classified ads to the social network harmed rival platforms."
+      }
+    },
+    {
+      "id": "pair_32",
+      "label": "different_event",
+      "category": "same_topic_different_event",
+      "article_a": {
+        "title": "Quốc hội thông qua luật sửa đổi về đầu tư công nhằm rút ngắn thủ tục giải ngân",
+        "summary": "Các dự án nhóm B và C được phân cấp thẩm quyền quyết định chủ trương đầu tư cho địa phương."
+      },
+      "article_b": {
+        "title": "Bộ Tài chính đề xuất gia hạn thời hạn nộp thuế giá trị gia tăng cho doanh nghiệp nhỏ",
+        "summary": "Chính sách dự kiến hỗ trợ dòng tiền cho hơn 200.000 hộ kinh doanh và doanh nghiệp siêu nhỏ."
+      }
+    }
+  ]
+}

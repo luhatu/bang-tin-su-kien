@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bảng Tin Sự Kiện</title>
+    <meta name="description" content="Tổng hợp tin quan trọng đa lĩnh vực theo sự kiện, lọc trùng theo ngữ nghĩa và cập nhật diễn biến mới." />
+    <meta property="og:title" content="Bảng Tin Sự Kiện" />
+    <meta property="og:description" content="Tổng hợp tin quan trọng đa lĩnh vực theo sự kiện, lọc trùng theo ngữ nghĩa và cập nhật diễn biến mới." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#today" class="brand" id="brandLink">Bảng Tin Sự Kiện</a>
+        <nav class="nav-links" aria-label="Điều hướng chính">
+          <button type="button" class="nav-link is-active" data-view="today" id="navToday">Hôm nay</button>
+          <button type="button" class="nav-link" data-view="history" id="navHistory">Lịch sử</button>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Chuyển chế độ sáng tối">
+            Giao diện tối
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section id="todayView" aria-live="polite">
+        <div class="edition-header">
+          <div class="edition-meta-row">
+            <span id="lastUpdatedText" class="meta-text">Đang tải dữ liệu...</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-text">Trạng thái đã đọc lưu trên trình duyệt này</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <a href="./downloads/bang-tin-su-kien.zip" download="bang-tin-su-kien.zip" class="download-source-link">
+              Tải mã nguồn (.zip)
+            </a>
+          </div>
+          <h1 class="page-title">Tổng hợp sự kiện đáng chú ý</h1>
+        </div>
+
+        <div id="staleWarning" class="warning-banner" hidden role="alert"></div>
+
+        <div class="controls-bar" role="region" aria-label="Bộ lọc tin">
+          <div id="topicFilters" class="topic-filters" role="group" aria-label="Lọc theo chủ đề"></div>
+          <label class="unread-toggle" for="unreadOnlyCheckbox">
+            <input type="checkbox" id="unreadOnlyCheckbox" checked />
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label">Chỉ hiện tin chưa đọc</span>
+          </label>
+        </div>
+
+        <div id="loadingState" class="state-box">Đang tải bảng tin sự kiện...</div>
+        <div id="errorState" class="state-box state-error" hidden></div>
+        <div id="emptyState" class="state-box" hidden></div>
+
+        <section id="featuredSection" class="events-section" hidden>
+          <h2 class="section-heading">Nổi bật</h2>
+          <div id="featuredList" class="featured-grid"></div>
+        </section>
+
+        <section id="otherSection" class="events-section" hidden>
+          <h2 class="section-heading">Đáng chú ý khác</h2>
+          <div id="otherList" class="other-list"></div>
+        </section>
+      </section>
+
+      <section id="historyView" hidden aria-live="polite">
+        <div class="edition-header">
+          <div class="edition-meta-row">
+            <span class="meta-text">Ảnh chụp bảng tin cuối mỗi ngày (giờ Việt Nam)</span>
+          </div>
+          <h1 class="page-title">Lưu trữ theo ngày</h1>
+        </div>
+
+        <div id="historyDatesBar" class="history-dates"></div>
+        <div id="historyPagination" class="history-pagination" hidden></div>
+        <div id="historyLoading" class="state-box" hidden>Đang tải bản tin ngày đã chọn...</div>
+        <div id="historyError" class="state-box state-error" hidden></div>
+        <div id="historyEvents" class="other-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Bảng Tin Sự Kiện · Tổng hợp tự động theo sự kiện, chỉ dùng cho mục đích cá nhân phi thương mại.</span>
+        <span id="footerCount" class="meta-tabular"></span>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

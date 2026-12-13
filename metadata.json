@@ -1,0 +1,6 @@
+{
+  "name": "Bảng Tin Sự Kiện",
+  "description": "Tổng hợp tin quan trọng đa lĩnh vực theo sự kiện, lọc trùng theo ngữ nghĩa và cập nhật diễn biến mới.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

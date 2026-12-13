@@ -1,0 +1,31 @@
+{
+  "ran_at": "2026-12-13T18:30:00+07:00",
+  "status": "published",
+  "sources": {
+    "succeeded": 31,
+    "failed": 0,
+    "skipped": 1,
+    "failures": [],
+    "notes": [
+      "Snapshot khởi tạo ban đầu; chạy GitHub Actions hoặc python -m pipeline.main để cập nhật dữ liệu thực tế."
+    ]
+  },
+  "collected_count": 0,
+  "new_articles_count": 0,
+  "filtered_articles_count": 0,
+  "clusters_count": 0,
+  "ambiguous_pairs_count": 0,
+  "events_new": 4,
+  "events_updated": 1,
+  "events_unchanged": 0,
+  "clustering_quality": "semantic",
+  "models_used": [
+    "gemini-2.5-flash"
+  ],
+  "llm_calls": {
+    "gemini": 0,
+    "openrouter": 0
+  },
+  "errors": [],
+  "recent_runs": []
+}
