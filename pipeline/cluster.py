@@ -219,9 +219,21 @@ def match_clusters_to_existing_events(
     }
 
 
+def _detect_cluster_attribution(art: dict[str, Any], earlier_names: list[str]) -> str | None:
+    """Detect if article title/lead explicitly cites another source in the same cluster."""
+    snippet = f"{art.get('title', '')} {art.get('summary', '')[:300]}".lower()
+    for orig_name in earlier_names:
+        base_name = orig_name.split(" ")[0].lower() if len(orig_name) > 12 else orig_name.lower()
+        target = orig_name.lower()
+        for pat_prefix in ("theo ", "dẫn từ ", "nguồn ", "according to ", "cites ", "via ", "reported by "):
+            if f"{pat_prefix}{target}" in snippet or (len(base_name) >= 4 and f"{pat_prefix}{base_name}" in snippet):
+                return orig_name
+    return None
+
+
 def annotate_syndication_and_count_sources(articles: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
     """
-    Step F: Detect syndicated wire copies and near-identical descriptions.
+    Step F: Detect syndicated wire copies, explicit attributions, and near-identical descriptions.
     Returns (formatted_sources, independent_source_count).
     Note: 'community' and 'aggregator' tiers NEVER count as independent confirmation.
     """
@@ -229,40 +241,45 @@ def annotate_syndication_and_count_sources(articles: list[dict[str, Any]]) -> tu
     sorted_arts = sorted(articles, key=lambda a: tier_rank.get(a.get("tier", "quality"), 0), reverse=True)
 
     formatted_sources: list[dict[str, Any]] = []
-    independent_groups: list[set[str]] = []
-    seen_wire_agencies: set[str] = set()
+    independent_groups: list[tuple[str, set[str]]] = []
+    seen_wire_agencies: dict[str, str] = {}
     seen_source_names: set[str] = set()
+    earlier_names: list[str] = []
     independent_count = 0
 
     for idx, art in enumerate(sorted_arts):
         tier = art.get("tier", "quality")
+        src_name = art.get("source_name", "Nguồn tin")
         wire = detect_wire_syndication(
             art.get("title", ""),
             art.get("summary", ""),
             art.get("prefetched_body", ""),
         )
-        shingles = text_shingles(f"{art.get('title', '')} {art.get('summary', '')}", k=5)
+        shingles = text_shingles(f"{art.get('title', '')} {art.get('summary', '')}", k=4)
 
         syndicated_from: str | None = None
         if wire and wire in seen_wire_agencies:
             syndicated_from = wire
         elif wire:
-            seen_wire_agencies.add(wire)
+            seen_wire_agencies[wire] = src_name
+
+        if syndicated_from is None and earlier_names:
+            syndicated_from = _detect_cluster_attribution(art, earlier_names)
 
         if syndicated_from is None and shingles:
-            for prev_shingles in independent_groups:
-                if jaccard_similarity(shingles, prev_shingles) >= 0.55:
-                    syndicated_from = "syndicated_copy"
+            for prev_name, prev_shingles in independent_groups:
+                if jaccard_similarity(shingles, prev_shingles) >= 0.45:
+                    syndicated_from = prev_name
                     break
 
         is_confirming_tier = tier in ("primary", "wire", "quality")
-        src_name = art.get("source_name", "Nguồn tin")
         if is_confirming_tier and syndicated_from is None and src_name not in seen_source_names:
             independent_count += 1
             seen_source_names.add(src_name)
             if shingles:
-                independent_groups.append(shingles)
+                independent_groups.append((src_name, shingles))
 
+        earlier_names.append(src_name)
         role = "primary" if idx == 0 and is_confirming_tier else "supporting"
         formatted_sources.append(
             {
@@ -275,8 +292,30 @@ def annotate_syndication_and_count_sources(articles: list[dict[str, Any]]) -> tu
             }
         )
 
-    # Ensure at least 1 primary role if any source exists
     if formatted_sources and not any(s["role"] == "primary" for s in formatted_sources):
         formatted_sources[0]["role"] = "primary"
 
     return formatted_sources, independent_count
+
+
+def build_corroboration_note(sources: list[dict[str, Any]], independent_count: int) -> str | None:
+    """Build a strictly factual 1-sentence note when syndication or multi-source independence is observed."""
+    syndicated_pairs = [
+        f"{s['name']} dẫn lại từ {s['syndicated_from']}"
+        for s in sources
+        if s.get("syndicated_from")
+    ]
+    independent_names = [
+        s["name"]
+        for s in sources
+        if s.get("tier") in ("primary", "wire", "quality") and not s.get("syndicated_from")
+    ]
+    # Deduplicate preserving order
+    unique_ind = list(dict.fromkeys(independent_names))
+
+    if syndicated_pairs:
+        ind_part = f" Nguồn độc lập thật sự: {', '.join(unique_ind)}." if unique_ind else ""
+        return f"{'; '.join(syndicated_pairs[:2])}.{ind_part}".strip()
+    if independent_count >= 2 and len(unique_ind) >= 2:
+        return f"Có {independent_count} nguồn độc lập đưa tin ({', '.join(unique_ind[:3])})."
+    return None

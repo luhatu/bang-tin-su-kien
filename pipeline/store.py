@@ -179,14 +179,22 @@ def write_daily_history(
             day_events.append(evt)
 
     snapshot_data = {
+        "schema_version": 2,
         "date": vn_date,
         "generated_at": events_payload.get("generated_at", format_iso_vn(now_dt)),
         "last_run_status": events_payload.get("last_run_status", "published"),
+        "is_sample": False,
         "events": day_events,
+        "also_noted": events_payload.get("also_noted", []),
     }
 
     existing = read_json_safe(snapshot_path, None)
-    if isinstance(existing, dict) and existing.get("events") == snapshot_data["events"] and existing.get("last_run_status") == snapshot_data["last_run_status"]:
+    if (
+        isinstance(existing, dict)
+        and existing.get("events") == snapshot_data["events"]
+        and existing.get("also_noted") == snapshot_data["also_noted"]
+        and existing.get("last_run_status") == snapshot_data["last_run_status"]
+    ):
         pass
     else:
         write_json_atomic(snapshot_path, snapshot_data)
@@ -204,15 +212,19 @@ def write_daily_history(
 
 
 def validate_events_payload(payload: dict[str, Any]) -> bool:
-    """Validate events.json structure before atomic commit."""
+    """Validate events.json structure (schema v2) before atomic commit."""
     if not isinstance(payload, dict):
         return False
-    if payload.get("last_run_status") not in ("published", "no_change", "failed"):
+    if payload.get("last_run_status") not in ("not_run", "published", "no_change", "failed"):
         return False
-    if not isinstance(payload.get("generated_at"), str):
+    gen_at = payload.get("generated_at")
+    if gen_at is not None and not isinstance(gen_at, str):
         return False
     events = payload.get("events")
     if not isinstance(events, list):
+        return False
+    also_noted = payload.get("also_noted", [])
+    if not isinstance(also_noted, list):
         return False
     required_keys = {"id", "topic", "headline", "summary", "score", "confidence", "sources", "status", "first_seen_at", "last_updated_at"}
     for evt in events:

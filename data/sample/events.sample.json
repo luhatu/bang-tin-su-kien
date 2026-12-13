@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-13T18:30:00+07:00",
+  "last_run_status": "published",
+  "is_sample": true,
+  "events": [
+    {
+      "id": "evt_demo_20261213_01",
+      "topic": "Công nghệ & AI",
+      "headline": "Nghiên cứu pin thể rắn thế hệ mới đạt mật độ năng lượng cao hơn 40%",
+      "summary": "Thử nghiệm vật liệu điện phân gốm công bố trên Nature ghi nhận mức tăng 40% mật độ năng lượng và giữ trên 85% dung lượng sau 1.000 chu kỳ sạc.",
+      "detail": {
+        "summary": "Nhóm nghiên cứu vật liệu công bố thiết kế pin thể rắn dùng chất điện phân gốm nhằm giảm nguy cơ quá nhiệt so với pin lithium-ion hiện nay. Trong phòng thí nghiệm, mẫu pin tăng 40% mật độ năng lượng và duy trì hơn 85% dung lượng sau 1.000 chu kỳ sạc. Các chuyên gia lưu ý quá trình mở rộng sản xuất công nghiệp vẫn cần 3–5 năm kiểm chứng chi phí.",
+        "key_points": [
+          "Tăng 40% mật độ năng lượng so với cấu trúc pin lithium-ion tham chiếu.",
+          "Giữ hơn 85% dung lượng sau 1.000 chu kỳ sạc trong phòng thí nghiệm.",
+          "Khả năng thương mại hóa phụ thuộc vào chi phí dây chuyền trong 3–5 năm tới."
+        ],
+        "why_it_matters": "Pin thể rắn ổn định hơn giúp tăng quãng đường di chuyển và giảm rủi ro cháy nổ cho xe điện trong tương lai."
+      },
+      "background": "Pin lithium-ion dùng dung môi lỏng hiện tiệm cận giới hạn mật độ năng lượng và dễ nhạy cảm với nhiệt độ cao.",
+      "what_to_watch": "Theo dõi thử nghiệm sản xuất quy mô pilot của các hãng pin trong năm tới để đánh giá chi phí thực tế.",
+      "key_facts": [
+        {
+          "label": "Mật độ năng lượng",
+          "value": "+40%",
+          "source_url": "https://www.nature.com/articles/sample-solid-state-battery"
+        },
+        {
+          "label": "Độ bền chu kỳ",
+          "value": "Trên 85% sau 1.000 chu kỳ",
+          "source_url": "https://www.nature.com/articles/sample-solid-state-battery"
+        }
+      ],
+      "importance": 5,
+      "score": 88.5,
+      "confidence": "primary_source",
+      "independent_source_count": 2,
+      "corroboration_note": "VnExpress Khoa học dẫn lại công bố từ Nature; hai nguồn độc lập thật sự là Nature và Ars Technica.",
+      "sources": [
+        {
+          "name": "Nature",
+          "url": "https://www.nature.com/articles/sample-solid-state-battery",
+          "tier": "primary",
+          "published_at": "2026-12-13T16:10:00+07:00",
+          "role": "primary",
+          "syndicated_from": null,
+          "angle": "Trình bày chi tiết cấu trúc điện phân gốm và dữ liệu đo chu kỳ sạc.",
+          "snippet": "Bài báo mô tả vật liệu gốm mới giúp tăng mật độ năng lượng và ổn định nhiệt."
+        },
+        {
+          "name": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/sample-solid-state-ev-battery/",
+          "tier": "quality",
+          "published_at": "2026-12-13T17:05:00+07:00",
+          "role": "supporting",
+          "syndicated_from": null,
+          "angle": "Phân tích rào cản chi phí khi đưa công nghệ từ phòng thí nghiệm ra nhà máy.",
+          "snippet": "Chuyên gia đánh giá công nghệ còn cần vài năm trước khi lắp trên xe thương mại."
+        },
+        {
+          "name": "VnExpress Khoa học",
+          "url": "https://vnexpress.net/pin-the-ran-moi-tang-mat-do-nang-luong-sample-1001.html",
+          "tier": "quality",
+          "published_at": "2026-12-13T17:45:00+07:00",
+          "role": "supporting",
+          "syndicated_from": "Nature",
+          "angle": "Tóm tắt kết quả công bố của nhóm nghiên cứu cho độc giả phổ thông.",
+          "snippet": "Dẫn lại nghiên cứu đăng trên Nature về mẫu pin giảm nguy cơ quá nhiệt."
+        }
+      ],
+      "status": "new",
+      "first_seen_at": "2026-12-13T18:30:00+07:00",
+      "last_updated_at": "2026-12-13T18:30:00+07:00",
+      "updates": [],
+      "content_basis": "full_article",
+      "model_used": "sample-only"
+    },
+    {
+      "id": "evt_demo_20261213_02",
+      "topic": "Sức khỏe cộng đồng",
+      "headline": "WHO khuyến nghị tăng giám sát cúm mùa tại khu vực Tây Thái Bình Dương",
+      "summary": "WHO đề nghị các cơ sở y tế mở rộng xét nghiệm và tiêm vaccine cho nhóm trên 65 tuổi khi số ca dương tính cúm A tăng sớm.",
+      "detail": null,
+      "background": null,
+      "what_to_watch": null,
+      "key_facts": null,
+      "importance": 4,
+      "score": 76.0,
+      "confidence": "primary_source",
+      "independent_source_count": 2,
+      "corroboration_note": null,
+      "sources": [
+        {
+          "name": "WHO News",
+          "url": "https://www.who.int/news/item/2026-12-13-western-pacific-flu-sample",
+          "tier": "primary",
+          "published_at": "2026-12-13T14:20:00+07:00",
+          "role": "primary",
+          "syndicated_from": null,
+          "angle": "Nêu khuyến cáo chuyên môn về giải trình tự gene và tiêm phòng.",
+          "snippet": "Thông cáo kêu gọi tăng giám sát dịch tễ trước giai đoạn giao mùa."
+        },
+        {
+          "name": "BBC Health",
+          "url": "https://www.bbc.com/news/health-sample-flu-surveillance",
+          "tier": "quality",
+          "published_at": "2026-12-13T15:50:00+07:00",
+          "role": "supporting",
+          "syndicated_from": null,
+          "angle": "Ghi nhận phản ứng chuẩn bị thuốc và vaccine tại một số bệnh viện khu vực.",
+          "snippet": "Các cơ sở y tế ưu tiên tiêm phòng cho nhóm người cao tuổi."
+        }
+      ],
+      "status": "updated",
+      "first_seen_at": "2026-12-13T06:30:00+07:00",
+      "last_updated_at": "2026-12-13T18:30:00+07:00",
+      "updates": [
+        {
+          "at": "2026-12-13T18:30:00+07:00",
+          "note": "WHO bổ sung khuyến cáo giải trình tự gene để theo dõi biến thể kháng thuốc.",
+          "source_url": "https://www.who.int/news/item/2026-12-13-western-pacific-flu-sample"
+        }
+      ],
+      "content_basis": "rss_description",
+      "model_used": "sample-only"
+    }
+  ],
+  "also_noted": [
+    {
+      "topic": "Kinh tế & thị trường",
+      "headline": "Một số ngân hàng điều chỉnh lãi suất huy động kỳ hạn dài dịp cuối năm",
+      "source_name": "VnExpress Kinh doanh",
+      "url": "https://vnexpress.net/lai-suat-huy-dong-cuoi-nam-sample-1002.html",
+      "published_at": "2026-12-13T16:40:00+07:00"
+    },
+    {
+      "topic": "Việt Nam",
+      "headline": "Tăng tần suất tàu metro giờ cao điểm buổi chiều lên 6 phút mỗi chuyến",
+      "source_name": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/metro-tang-tan-suat-gio-cao-diem-sample-1003.html",
+      "published_at": "2026-12-13T13:15:00+07:00"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Step D: Batch multilingual embeddings via Gemini API with compact rounding and cache support."""
+"""Step D: Batch multilingual embeddings via Gemini API with startup probe, fallback model, and cache support."""
 
 from __future__ import annotations
 
@@ -32,10 +32,68 @@ def _post_json(url: str, headers: dict[str, str], payload: dict[str, Any], timeo
         return json.loads(resp.read().decode("utf-8"))
 
 
+def _get_json(url: str, headers: dict[str, str], timeout: int) -> dict[str, Any]:
+    if requests is not None:
+        resp = requests.get(url, headers=headers, timeout=timeout)
+        if resp.status_code >= 400:
+            raise RuntimeError(f"HTTP {resp.status_code}: {redact_secrets(resp.text[:300])}")
+        return resp.json()
+    req = urllib.request.Request(url, headers=headers, method="GET")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def probe_embedding_model(
+    settings: dict[str, Any],
+    api_key: str | None = None,
+    probe_fn: Any = None,
+) -> tuple[str | None, list[str]]:
+    """
+    Verify configured embedding model is accessible (via lightweight embedContent probe)
+    before running batch embedding; falls back to embedding_fallback if primary is unavailable.
+    """
+    key = (api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")).strip()
+    if not key:
+        return None, ["Missing GEMINI_API_KEY for embedding probe"]
+
+    models_cfg = settings.get("models", {})
+    primary = models_cfg.get("embedding", "gemini-embedding-2")
+    fallback = models_cfg.get("embedding_fallback", "gemini-embedding-001")
+    candidates = [m for m in (primary, fallback) if m]
+    base = settings.get("endpoints", {}).get("gemini_base", "https://generativelanguage.googleapis.com/v1beta").rstrip("/")
+    timeout = min(15, int(settings.get("request_timeout_seconds", 15)))
+    dims = int(settings.get("embedding_dimensions", 512))
+
+    warnings: list[str] = []
+    for idx, model in enumerate(candidates):
+        try:
+            if probe_fn is not None:
+                probe_fn(model)
+            else:
+                url = f"{base}/models/{model}:embedContent"
+                headers = {"Content-Type": "application/json", "x-goog-api-key": key}
+                body = {
+                    "model": f"models/{model}",
+                    "content": {"parts": [{"text": "ping"}]},
+                    "outputDimensionality": dims,
+                }
+                res = _post_json(url, headers, body, timeout)
+                vals = res.get("embedding", {}).get("values")
+                if not vals:
+                    raise RuntimeError("Empty embedding values on startup probe")
+            if idx > 0:
+                warnings.append(f"Primary embedding model '{primary}' unavailable; switched to fallback '{model}'")
+            return model, warnings
+        except Exception as exc:
+            warnings.append(redact_secrets(f"Embedding probe failed for '{model}': {exc}"))
+    return None, warnings
+
+
 def embed_texts_gemini(
     texts: list[str],
     settings: dict[str, Any],
     api_key: str | None = None,
+    model_override: str | None = None,
 ) -> list[list[float]]:
     """Call Gemini batchEmbedContents REST endpoint with taskType=CLUSTERING and Matryoshka truncation."""
     if not texts:
@@ -44,7 +102,7 @@ def embed_texts_gemini(
     if not key:
         raise RuntimeError("Missing GEMINI_API_KEY for embeddings")
 
-    model = settings.get("models", {}).get("embedding", "gemini-embedding-001")
+    model = model_override or settings.get("models", {}).get("embedding", "gemini-embedding-2")
     base = settings.get("endpoints", {}).get("gemini_base", "https://generativelanguage.googleapis.com/v1beta").rstrip("/")
     dims = int(settings.get("embedding_dimensions", 512))
     task_type = settings.get("embedding_task_type", "CLUSTERING")
@@ -91,7 +149,7 @@ def embed_texts_gemini(
                 if attempt < max_retries:
                     time.sleep(1.5 * (2**attempt))
         if last_err is not None:
-            raise RuntimeError(redact_secrets(f"Gemini embedding error: {last_err}"))
+            raise RuntimeError(redact_secrets(f"Gemini embedding error ({model}): {last_err}"))
 
     return all_vectors
 
@@ -101,6 +159,7 @@ def attach_embeddings(
     seen_articles: dict[str, Any],
     settings: dict[str, Any],
     embed_fn: Any = None,
+    model_override: str | None = None,
 ) -> str:
     """Attach embeddings from cache or Gemini API. Returns clustering_quality: 'semantic' or 'degraded'."""
     if not articles:
@@ -121,7 +180,7 @@ def attach_embeddings(
     if not to_embed_texts:
         return "semantic"
 
-    fn = embed_fn or embed_texts_gemini
+    fn = embed_fn or (lambda txts, st: embed_texts_gemini(txts, st, model_override=model_override))
     try:
         vectors = fn(to_embed_texts, settings)
         if len(vectors) != len(to_embed_indices):
@@ -130,7 +189,6 @@ def attach_embeddings(
             articles[idx]["embedding"] = vec
         return "semantic"
     except Exception:
-        # Degraded mode: lexical matching will be used in cluster.py
         for idx in to_embed_indices:
             articles[idx]["embedding"] = None
         return "degraded"

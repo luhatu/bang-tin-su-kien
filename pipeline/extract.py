@@ -80,26 +80,31 @@ def enrich_top_events_with_fulltext(
             reverse=True,
         )
 
-        # Check if Guardian or another source already provided full text
-        prefetched = next((a.get("prefetched_body") for a in sorted_arts if a.get("prefetched_body")), None)
+        prefetched_art = next((a for a in sorted_arts if a.get("prefetched_body")), None)
         if idx < top_n:
-            if prefetched and len(prefetched) >= 220:
-                cand["extracted_text"] = prefetched[:max_chars]
+            if prefetched_art and len(prefetched_art.get("prefetched_body", "")) >= 220:
+                cand["extracted_text"] = prefetched_art["prefetched_body"][:max_chars]
+                cand["extracted_source_url"] = prefetched_art["url"]
                 cand["content_basis"] = "full_article"
                 continue
             extracted = None
+            extracted_url = None
             for art in sorted_arts[:2]:
                 if art.get("tier") == "community":
                     continue
                 extracted = fn(art["url"], settings)
                 if extracted:
+                    extracted_url = art["url"]
                     break
             if extracted:
                 cand["extracted_text"] = extracted
+                cand["extracted_source_url"] = extracted_url
                 cand["content_basis"] = "full_article"
             else:
                 cand["extracted_text"] = ""
+                cand["extracted_source_url"] = None
                 cand["content_basis"] = "rss_description"
         else:
             cand["extracted_text"] = ""
+            cand["extracted_source_url"] = None
             cand["content_basis"] = "rss_description"

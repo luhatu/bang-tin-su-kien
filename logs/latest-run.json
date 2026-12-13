@@ -1,27 +1,26 @@
 {
-  "ran_at": "2026-12-13T18:30:00+07:00",
-  "status": "published",
+  "schema_version": 2,
+  "pipeline_version": "2.1.0",
+  "ran_at": null,
+  "status": "not_run",
   "sources": {
-    "succeeded": 31,
+    "succeeded": 0,
     "failed": 0,
-    "skipped": 1,
+    "skipped": 0,
     "failures": [],
-    "notes": [
-      "Snapshot khởi tạo ban đầu; chạy GitHub Actions hoặc python -m pipeline.main để cập nhật dữ liệu thực tế."
-    ]
+    "notes": []
   },
   "collected_count": 0,
   "new_articles_count": 0,
   "filtered_articles_count": 0,
   "clusters_count": 0,
   "ambiguous_pairs_count": 0,
-  "events_new": 4,
-  "events_updated": 1,
+  "events_new": 0,
+  "events_updated": 0,
   "events_unchanged": 0,
-  "clustering_quality": "semantic",
-  "models_used": [
-    "gemini-2.5-flash"
-  ],
+  "also_noted_count": 0,
+  "clustering_quality": null,
+  "models_used": [],
   "llm_calls": {
     "gemini": 0,
     "openrouter": 0

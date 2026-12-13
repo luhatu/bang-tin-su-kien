@@ -48,15 +48,22 @@
           <h1 class="page-title">Tổng hợp sự kiện đáng chú ý</h1>
         </div>
 
+        <div id="sampleBanner" class="sample-banner" hidden role="status">
+          <span>DỮ LIỆU MẪU – KHÔNG PHẢI TIN THẬT</span>
+          <a href="?" id="exitDemoLink">Quay lại dữ liệu thật</a>
+        </div>
+
         <div id="staleWarning" class="warning-banner" hidden role="alert"></div>
 
         <div class="controls-bar" role="region" aria-label="Bộ lọc tin">
           <div id="topicFilters" class="topic-filters" role="group" aria-label="Lọc theo chủ đề"></div>
-          <label class="unread-toggle" for="unreadOnlyCheckbox">
-            <input type="checkbox" id="unreadOnlyCheckbox" checked />
-            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
-            <span class="toggle-label">Chỉ hiện tin chưa đọc</span>
-          </label>
+          <div class="unread-row">
+            <label class="unread-toggle" for="unreadOnlyCheckbox">
+              <input type="checkbox" id="unreadOnlyCheckbox" checked />
+              <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+              <span class="toggle-label">Chỉ hiện tin chưa đọc</span>
+            </label>
+          </div>
         </div>
 
         <div id="loadingState" class="state-box">Đang tải bảng tin sự kiện...</div>
@@ -69,8 +76,13 @@
         </section>
 
         <section id="otherSection" class="events-section" hidden>
-          <h2 class="section-heading">Đáng chú ý khác</h2>
+          <h2 class="section-heading">Sự kiện khác</h2>
           <div id="otherList" class="other-list"></div>
+        </section>
+
+        <section id="alsoNotedSection" class="events-section" hidden>
+          <h2 class="section-heading">Đáng chú ý khác</h2>
+          <ul id="alsoNotedList" class="also-noted-list"></ul>
         </section>
       </section>
 

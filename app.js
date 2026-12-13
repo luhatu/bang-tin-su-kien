@@ -1,7 +1,7 @@
 const STORAGE_READ_KEY = "bangtin_read_events_v1";
 const STORAGE_THEME_KEY = "bangtin_theme_v1";
 const DISPLAY_WINDOW_HOURS = 48;
-const STALE_WARNING_HOURS = 18;
+const STALE_WARNING_HOURS = 24;
 const HISTORY_PAGE_SIZE = 10;
 
 const TOPICS = [
@@ -17,7 +17,8 @@ const TOPICS = [
 ];
 
 const CONFIDENCE_LABELS = {
-  official: "Nguồn chính thức",
+  primary_source: "Có nguồn gốc chính thức",
+  official: "Có nguồn gốc chính thức",
   multi_source: "Nhiều nguồn độc lập",
   single_source: "Một nguồn, chưa xác nhận chéo",
 };
@@ -40,6 +41,7 @@ const state = {
   view: "today",
   selectedTopic: "Tất cả",
   unreadOnly: true,
+  isDemoMode: new URLSearchParams(window.location.search).get("demo") === "1",
   eventsData: null,
   historyDates: [],
   historyPage: 0,
@@ -54,6 +56,7 @@ const els = {
   todayView: document.getElementById("todayView"),
   historyView: document.getElementById("historyView"),
   lastUpdatedText: document.getElementById("lastUpdatedText"),
+  sampleBanner: document.getElementById("sampleBanner"),
   staleWarning: document.getElementById("staleWarning"),
   topicFilters: document.getElementById("topicFilters"),
   unreadOnlyCheckbox: document.getElementById("unreadOnlyCheckbox"),
@@ -64,6 +67,8 @@ const els = {
   featuredList: document.getElementById("featuredList"),
   otherSection: document.getElementById("otherSection"),
   otherList: document.getElementById("otherList"),
+  alsoNotedSection: document.getElementById("alsoNotedSection"),
+  alsoNotedList: document.getElementById("alsoNotedList"),
   footerCount: document.getElementById("footerCount"),
   historyDatesBar: document.getElementById("historyDatesBar"),
   historyPagination: document.getElementById("historyPagination"),
@@ -72,13 +77,13 @@ const els = {
   historyEvents: document.getElementById("historyEvents"),
 };
 
-/** Allow only http: and https: URLs to block javascript:/data: injection. */
+/** Allow only https: (or http:) URLs to block javascript:/data: injection. */
 function sanitizeUrl(rawUrl) {
   if (typeof rawUrl !== "string" || !rawUrl.trim()) {
     return null;
   }
   try {
-    const parsed = new URL(rawUrl.trim(), window.location.origin);
+    const parsed = new URL(rawUrl.trim());
     if (parsed.protocol === "https:" || parsed.protocol === "http:") {
       return parsed.href;
     }
@@ -96,7 +101,7 @@ function createEl(tag, className, text) {
 }
 
 function formatVnDateTime(isoStr) {
-  if (!isoStr || typeof isoStr !== "string") return "Không rõ thời gian";
+  if (!isoStr || typeof isoStr !== "string") return "Chưa có dữ liệu";
   const d = new Date(isoStr);
   if (Number.isNaN(d.getTime())) return "Không rõ thời gian";
   return new Intl.DateTimeFormat("vi-VN", {
@@ -128,10 +133,6 @@ function saveReadMap(map) {
   }
 }
 
-/**
- * Keying read state by (event.id -> event.last_updated_at) ensures any
- * event receiving a new development automatically becomes unread again.
- */
 function isEventRead(evt, readMap) {
   if (!evt || !evt.id || !evt.last_updated_at) return false;
   return readMap[evt.id] === evt.last_updated_at;
@@ -151,6 +152,7 @@ function toggleEventRead(evt) {
 function validateEventsJson(data) {
   if (!data || typeof data !== "object") return false;
   if (!Array.isArray(data.events)) return false;
+  if (data.also_noted !== undefined && !Array.isArray(data.also_noted)) return false;
   for (const evt of data.events) {
     if (!evt || typeof evt !== "object") return false;
     if (typeof evt.id !== "string" || typeof evt.headline !== "string" || typeof evt.summary !== "string") {
@@ -168,7 +170,7 @@ function buildEventCard(evt, isFeatured, readMap, allowReadToggle) {
     `event-card${isFeatured ? " is-featured" : ""}${read ? " is-read" : ""}`
   );
 
-  // Clean unboxed editorial kicker (Zero-pill discipline)
+  // Clean unboxed editorial kicker (no pill enclosures, nowrap time)
   const kicker = createEl("div", "card-kicker");
   kicker.appendChild(createEl("span", "kicker-topic", evt.topic || "Tổng hợp"));
 
@@ -190,19 +192,27 @@ function buildEventCard(evt, isFeatured, readMap, allowReadToggle) {
   );
 
   kicker.appendChild(createEl("span", "", "·"));
-  kicker.appendChild(createEl("span", "meta-tabular", formatVnDateTime(evt.last_updated_at)));
+  kicker.appendChild(createEl("span", "kicker-time", formatVnDateTime(evt.last_updated_at)));
   card.appendChild(kicker);
 
-  // Headline & summary
   card.appendChild(createEl("h3", "card-headline", evt.headline));
-  card.appendChild(createEl("p", "card-summary", evt.summary));
 
-  // Featured detail block
-  if (isFeatured && evt.detail && typeof evt.detail === "object") {
+  // Fix 4: Featured cards display ONLY ONE summary paragraph (preferring detail.summary when available)
+  const hasDetail = isFeatured && evt.detail && typeof evt.detail === "object";
+  const singleSummary =
+    hasDetail && typeof evt.detail.summary === "string" && evt.detail.summary.trim()
+      ? evt.detail.summary
+      : evt.summary;
+  card.appendChild(createEl("p", "card-summary", singleSummary));
+
+  if (typeof evt.corroboration_note === "string" && evt.corroboration_note.trim()) {
+    card.appendChild(createEl("p", "corroboration-note", evt.corroboration_note));
+  }
+
+  // Featured deep context block (key_points, background, key_facts, what_to_watch, why_it_matters)
+  if (hasDetail) {
     const detailBlock = createEl("div", "detail-block");
-    if (typeof evt.detail.summary === "string" && evt.detail.summary) {
-      detailBlock.appendChild(createEl("p", "detail-summary", evt.detail.summary));
-    }
+
     if (Array.isArray(evt.detail.key_points) && evt.detail.key_points.length > 0) {
       const ul = createEl("ul", "key-points");
       for (const kp of evt.detail.key_points) {
@@ -212,12 +222,52 @@ function buildEventCard(evt, isFeatured, readMap, allowReadToggle) {
       }
       detailBlock.appendChild(ul);
     }
-    if (typeof evt.detail.why_it_matters === "string" && evt.detail.why_it_matters) {
+
+    if (typeof evt.background === "string" && evt.background.trim()) {
+      const bg = createEl("p", "context-note");
+      bg.appendChild(createEl("strong", "", "Bối cảnh trước đó: "));
+      bg.appendChild(document.createTextNode(evt.background));
+      detailBlock.appendChild(bg);
+    }
+
+    if (Array.isArray(evt.key_facts) && evt.key_facts.length > 0) {
+      const dl = createEl("dl", "key-facts-list");
+      for (const kf of evt.key_facts) {
+        if (!kf || typeof kf.label !== "string" || typeof kf.value !== "string") continue;
+        const row = createEl("div", "key-fact-row");
+        row.appendChild(createEl("dt", "", kf.label));
+        const dd = createEl("dd", "", kf.value);
+        const safeFactUrl = sanitizeUrl(kf.source_url);
+        if (safeFactUrl) {
+          dd.appendChild(document.createTextNode(" "));
+          const link = createEl("a", "source-link", "[nguồn]");
+          link.href = safeFactUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          dd.appendChild(link);
+        }
+        row.appendChild(dd);
+        dl.appendChild(row);
+      }
+      if (dl.childElementCount > 0) {
+        detailBlock.appendChild(dl);
+      }
+    }
+
+    if (typeof evt.what_to_watch === "string" && evt.what_to_watch.trim()) {
+      const watch = createEl("p", "context-note");
+      watch.appendChild(createEl("strong", "", "Cần theo dõi tiếp: "));
+      watch.appendChild(document.createTextNode(evt.what_to_watch));
+      detailBlock.appendChild(watch);
+    }
+
+    if (typeof evt.detail.why_it_matters === "string" && evt.detail.why_it_matters.trim()) {
       const why = createEl("p", "why-matters");
       why.appendChild(createEl("strong", "", "Vì sao đáng quan tâm: "));
       why.appendChild(document.createTextNode(evt.detail.why_it_matters));
       detailBlock.appendChild(why);
     }
+
     card.appendChild(detailBlock);
   }
 
@@ -255,7 +305,7 @@ function buildEventCard(evt, isFeatured, readMap, allowReadToggle) {
   const indCount = Number(evt.independent_source_count || 0);
   const srcSummaryText =
     indCount > 0
-      ? `Các nguồn đưa tin (${evt.sources.length} liên kết · ${indCount} nguồn độc lập)`
+      ? `Các nguồn đưa tin (${evt.sources.length} bài viết · ${indCount} nguồn độc lập)`
       : `Các nguồn đưa tin (${evt.sources.length})`;
   srcDetails.appendChild(createEl("summary", "", srcSummaryText));
 
@@ -264,6 +314,7 @@ function buildEventCard(evt, isFeatured, readMap, allowReadToggle) {
 
   for (const s of evt.sources) {
     const li = createEl("li", "source-item");
+    const topRow = createEl("div", "source-item-top");
     const safeHref = sanitizeUrl(s.url);
     if (s.role === "primary" && !primaryHref && safeHref) {
       primaryHref = safeHref;
@@ -277,22 +328,30 @@ function buildEventCard(evt, isFeatured, readMap, allowReadToggle) {
       a.href = safeHref;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      li.appendChild(a);
+      topRow.appendChild(a);
     } else {
-      li.appendChild(createEl("span", "", s.name || "Nguồn tin"));
+      topRow.appendChild(createEl("span", "", s.name || "Nguồn tin"));
     }
 
     const tierText = TIER_LABELS[s.tier] || "Nguồn tin";
-    const synText = s.syndicated_from ? ` · đăng lại (${s.syndicated_from})` : "";
+    const synText = s.syndicated_from ? ` · dẫn lại (${s.syndicated_from})` : "";
     const timeText = s.published_at ? ` · ${formatVnDateTime(s.published_at)}` : "";
-    li.appendChild(createEl("span", "source-meta", `${tierText}${synText}${timeText}`));
+    topRow.appendChild(createEl("span", "source-meta", `${tierText}${synText}${timeText}`));
+    li.appendChild(topRow);
+
+    if (typeof s.angle === "string" && s.angle.trim()) {
+      li.appendChild(createEl("span", "source-angle", s.angle));
+    }
+    if (typeof s.snippet === "string" && s.snippet.trim() && s.snippet !== s.angle) {
+      li.appendChild(createEl("span", "source-snippet", `“${s.snippet}”`));
+    }
+
     srcList.appendChild(li);
   }
   srcDetails.appendChild(srcList);
   accordions.appendChild(srcDetails);
   card.appendChild(accordions);
 
-  // Card footer actions
   const footer = createEl("div", "card-footer");
   if (primaryHref) {
     const primaryLink = createEl("a", "btn-primary-link", "Đọc bài gốc");
@@ -319,19 +378,47 @@ function buildEventCard(evt, isFeatured, readMap, allowReadToggle) {
   return card;
 }
 
-function renderTopicFilters() {
+function getRecentEvents(data) {
+  const nowMs = Date.now();
+  const windowMs = DISPLAY_WINDOW_HOURS * 60 * 60 * 1000;
+  return (data.events || [])
+    .filter((evt) => {
+      const t = new Date(evt.last_updated_at || evt.first_seen_at).getTime();
+      if (Number.isNaN(t)) return true;
+      return nowMs - t <= windowMs;
+    })
+    .sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
+}
+
+function renderTopicFilters(recentEvents, readMap) {
   els.topicFilters.textContent = "";
+  const pool = state.unreadOnly
+    ? recentEvents.filter((evt) => !isEventRead(evt, readMap))
+    : recentEvents;
+
+  const counts = { "Tất cả": pool.length };
+  for (const t of TOPICS) {
+    if (t !== "Tất cả") counts[t] = 0;
+  }
+  for (const evt of pool) {
+    if (evt.topic && counts[evt.topic] !== undefined) {
+      counts[evt.topic] += 1;
+    }
+  }
+
   for (const topic of TOPICS) {
+    const count = counts[topic] || 0;
+    const isActive = state.selectedTopic === topic;
+    const isEmpty = topic !== "Tất cả" && count === 0;
     const btn = createEl(
       "button",
-      `filter-chip${state.selectedTopic === topic ? " is-active" : ""}`,
-      topic
+      `filter-chip${isActive ? " is-active" : ""}${isEmpty ? " is-empty" : ""}`,
+      `${topic} (${count})`
     );
     btn.type = "button";
-    btn.setAttribute("aria-pressed", String(state.selectedTopic === topic));
+    btn.setAttribute("aria-pressed", String(isActive));
     btn.addEventListener("click", () => {
       state.selectedTopic = topic;
-      renderTopicFilters();
       renderToday();
     });
     els.topicFilters.appendChild(btn);
@@ -339,6 +426,10 @@ function renderTopicFilters() {
 }
 
 function renderStaleWarning(data) {
+  if (data.last_run_status === "not_run") {
+    els.staleWarning.hidden = true;
+    return;
+  }
   const warnings = [];
   if (data.last_run_status === "failed") {
     warnings.push("Lượt cập nhật tự động gần nhất gặp lỗi; đang giữ nguyên bản tin ổn định trước đó.");
@@ -360,26 +451,66 @@ function renderStaleWarning(data) {
   }
 }
 
+function renderAlsoNoted(alsoNoted) {
+  els.alsoNotedList.textContent = "";
+  const items = Array.isArray(alsoNoted) ? alsoNoted : [];
+  const filtered =
+    state.selectedTopic === "Tất cả"
+      ? items
+      : items.filter((it) => it && it.topic === state.selectedTopic);
+
+  if (filtered.length === 0) {
+    els.alsoNotedSection.hidden = true;
+    return;
+  }
+
+  for (const item of filtered) {
+    if (!item || typeof item.headline !== "string") continue;
+    const li = createEl("li", "also-noted-item");
+    const safeUrl = sanitizeUrl(item.url);
+    if (safeUrl) {
+      const a = createEl("a", "source-link", item.headline);
+      a.href = safeUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      li.appendChild(a);
+    } else {
+      li.appendChild(createEl("span", "", item.headline));
+    }
+    const meta = createEl("div", "also-noted-meta");
+    if (item.topic) meta.appendChild(createEl("span", "", item.topic));
+    if (item.source_name) {
+      meta.appendChild(createEl("span", "", "·"));
+      meta.appendChild(createEl("span", "", item.source_name));
+    }
+    if (item.published_at) {
+      meta.appendChild(createEl("span", "", "·"));
+      meta.appendChild(createEl("span", "kicker-time", formatVnDateTime(item.published_at)));
+    }
+    li.appendChild(meta);
+    els.alsoNotedList.appendChild(li);
+  }
+  els.alsoNotedSection.hidden = els.alsoNotedList.childElementCount === 0;
+}
+
 function renderToday() {
   const data = state.eventsData;
   if (!data) return;
 
   els.loadingState.hidden = true;
   els.errorState.hidden = true;
-  els.lastUpdatedText.textContent = `Cập nhật lần cuối: ${formatVnDateTime(data.generated_at)}`;
+  els.sampleBanner.hidden = data.is_sample !== true;
+
+  els.lastUpdatedText.textContent =
+    data.last_run_status === "not_run" || !data.generated_at
+      ? "Chưa chạy lượt cập nhật nào"
+      : `Cập nhật lần cuối: ${formatVnDateTime(data.generated_at)}`;
+
   renderStaleWarning(data);
 
-  const nowMs = Date.now();
-  const windowMs = DISPLAY_WINDOW_HOURS * 60 * 60 * 1000;
   const readMap = loadReadMap();
-
-  const recentEvents = data.events
-    .filter((evt) => {
-      const t = new Date(evt.last_updated_at || evt.first_seen_at).getTime();
-      if (Number.isNaN(t)) return true;
-      return nowMs - t <= windowMs;
-    })
-    .sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
+  const recentEvents = getRecentEvents(data);
+  renderTopicFilters(recentEvents, readMap);
 
   const visible = recentEvents.filter((evt) => {
     if (state.selectedTopic !== "Tất cả" && evt.topic !== state.selectedTopic) {
@@ -399,12 +530,21 @@ function renderToday() {
     els.featuredSection.hidden = true;
     els.otherSection.hidden = true;
     els.emptyState.textContent = "";
-    const msg =
-      recentEvents.length > 0 && state.unreadOnly
-        ? "Bạn đã đọc hết các sự kiện phù hợp trong 48 giờ qua."
-        : "Chưa có sự kiện nào đạt chuẩn trong khung thời gian hiện tại.";
-    els.emptyState.appendChild(createEl("p", "", msg));
-    if (recentEvents.length > 0 && state.unreadOnly) {
+
+    const actions = createEl("div", "state-actions");
+    if (data.last_run_status === "not_run" || recentEvents.length === 0) {
+      els.emptyState.appendChild(
+        createEl("p", "", "Chưa có lượt cập nhật nào. Chạy GitHub Actions để lấy tin.")
+      );
+      if (!state.isDemoMode) {
+        const demoLink = createEl("a", "state-action-btn", "Xem giao diện mẫu (?demo=1)");
+        demoLink.href = "?demo=1";
+        actions.appendChild(demoLink);
+      }
+    } else if (state.unreadOnly) {
+      els.emptyState.appendChild(
+        createEl("p", "", "Bạn đã đọc hết các sự kiện phù hợp trong 48 giờ qua.")
+      );
       const showAllBtn = createEl("button", "state-action-btn", "Hiển thị cả tin đã đọc");
       showAllBtn.type = "button";
       showAllBtn.addEventListener("click", () => {
@@ -412,9 +552,18 @@ function renderToday() {
         els.unreadOnlyCheckbox.checked = false;
         renderToday();
       });
-      els.emptyState.appendChild(showAllBtn);
+      actions.appendChild(showAllBtn);
+    } else {
+      els.emptyState.appendChild(
+        createEl("p", "", "Chưa có sự kiện nào trong chủ đề đang chọn.")
+      );
+    }
+
+    if (actions.childElementCount > 0) {
+      els.emptyState.appendChild(actions);
     }
     els.emptyState.hidden = false;
+    renderAlsoNoted(data.also_noted);
     return;
   }
 
@@ -439,18 +588,23 @@ function renderToday() {
   } else {
     els.otherSection.hidden = true;
   }
+
+  renderAlsoNoted(data.also_noted);
 }
 
 async function loadTodayData() {
   els.loadingState.hidden = false;
   els.errorState.hidden = true;
   els.emptyState.hidden = true;
+  const endpoint = state.isDemoMode
+    ? `./data/sample/events.sample.json?t=${Date.now()}`
+    : `./data/events.json?t=${Date.now()}`;
   try {
-    const resp = await fetch(`./data/events.json?t=${Date.now()}`, { cache: "no-store" });
+    const resp = await fetch(endpoint, { cache: "no-store" });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
     if (!validateEventsJson(data)) {
-      throw new Error("Cấu trúc dữ liệu events.json không hợp lệ");
+      throw new Error("Cấu trúc dữ liệu JSON không hợp lệ");
     }
     state.eventsData = data;
     renderToday();
@@ -458,6 +612,7 @@ async function loadTodayData() {
     els.loadingState.hidden = true;
     els.featuredSection.hidden = true;
     els.otherSection.hidden = true;
+    els.alsoNotedSection.hidden = true;
     els.errorState.textContent = `Không thể tải bảng tin: ${err instanceof Error ? err.message : "Lỗi không xác định"}`;
     els.errorState.hidden = false;
   }
@@ -467,7 +622,9 @@ function renderHistoryDates() {
   els.historyDatesBar.textContent = "";
   const dates = state.historyDates;
   if (!dates.length) {
-    els.historyDatesBar.appendChild(createEl("p", "meta-text", "Chưa có dữ liệu lưu trữ theo ngày."));
+    els.historyDatesBar.appendChild(
+      createEl("p", "meta-text", "Chưa có dữ liệu lưu trữ theo ngày. Hãy chạy GitHub Actions để tạo ảnh chụp ngày đầu tiên.")
+    );
     els.historyPagination.hidden = true;
     return;
   }
@@ -610,7 +767,6 @@ function initTheme() {
 
 function init() {
   initTheme();
-  renderTopicFilters();
 
   els.unreadOnlyCheckbox.addEventListener("change", () => {
     state.unreadOnly = els.unreadOnlyCheckbox.checked;

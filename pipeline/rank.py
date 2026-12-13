@@ -1,4 +1,4 @@
-"""Step G: Deterministic event scoring, quality penalties, topic soft quotas, and selection."""
+"""Step G: Deterministic event scoring, quality penalties, topic soft quotas, and also_noted overflow."""
 
 from __future__ import annotations
 
@@ -87,15 +87,12 @@ def compute_event_score(
         + w_fresh * freshness_component
     )
 
-    # Light community signal for Tech & AI only
     if topic == "Công nghệ & AI" and hn_score > 0 and independent_source_count >= 1:
         score += min(3.0, hn_score / 150.0)
 
-    # Optional GDELT coverage signal
     if gdelt_domains >= 3:
         score += min(4.0, gdelt_domains * 0.5)
 
-    # Penalties for promotional tone, missing facts, clickbait, or missing date
     if llm_eval.get("is_promotional") or llm_eval.get("is_clickbait"):
         score -= 22.0
     if llm_eval.get("lacks_facts"):
@@ -131,3 +128,49 @@ def select_events_with_quotas(
         selected.append(item)
 
     return selected
+
+
+def select_also_noted(
+    candidates: list[dict[str, Any]],
+    selected: list[dict[str, Any]],
+    settings: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """
+    Build up to max_also_noted (default 10) secondary items from qualified overflow clusters
+    (those exceeding max_per_topic or max_events_per_run), using verified original headlines without extra LLM calls.
+    """
+    min_score = float(settings.get("min_score", 60))
+    max_also = int(settings.get("max_also_noted", 10))
+    max_hl = int(settings.get("max_headline_chars", 160))
+    selected_ids = {c["candidate_id"] for c in selected}
+
+    overflow = [
+        c
+        for c in candidates
+        if c["candidate_id"] not in selected_ids and float(c.get("score", 0.0)) >= min_score
+    ]
+    overflow.sort(key=lambda c: float(c.get("score", 0.0)), reverse=True)
+
+    noted: list[dict[str, Any]] = []
+    for cand in overflow:
+        if len(noted) >= max_also:
+            break
+        sources = cand.get("formatted_sources") or []
+        articles = cand.get("articles") or []
+        primary_src = next((s for s in sources if s.get("role") == "primary"), sources[0] if sources else None)
+        lead_art = articles[0] if articles else None
+        if not primary_src or not lead_art:
+            continue
+        headline = str(lead_art.get("title") or "").strip()
+        if len(headline) > max_hl:
+            headline = headline[: max_hl - 1].rstrip() + "…"
+        noted.append(
+            {
+                "topic": cand.get("topic", "Quốc tế"),
+                "headline": headline,
+                "source_name": primary_src.get("name", lead_art.get("source_name", "Nguồn tin")),
+                "url": primary_src.get("url", lead_art.get("url", "")),
+                "published_at": primary_src.get("published_at") or lead_art.get("published_at"),
+            }
+        )
+    return noted
