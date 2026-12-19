@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "pipeline_version": "2.1.0",
-  "ran_at": "2026-12-19T06:55:42+07:00",
+  "ran_at": "2026-12-19T13:02:07+07:00",
   "status": "failed",
   "sources": {
     "succeeded": 31,
@@ -12,9 +12,9 @@
       "The Guardian: skipped_missing_GUARDIAN_API_KEY"
     ]
   },
-  "collected_count": 401,
-  "new_articles_count": 356,
-  "filtered_articles_count": 353,
+  "collected_count": 395,
+  "new_articles_count": 362,
+  "filtered_articles_count": 359,
   "clusters_count": 0,
   "ambiguous_pairs_count": 0,
   "events_new": 0,
@@ -33,6 +33,22 @@
     "Startup check failed: no usable text generation model available; events.json preserved."
   ],
   "recent_runs": [
+    {
+      "ran_at": "2026-12-19T13:02:07+07:00",
+      "status": "failed",
+      "sources_succeeded": 31,
+      "sources_failed": 0,
+      "collected_count": 395,
+      "new_articles_count": 362,
+      "events_new": 0,
+      "events_updated": 0,
+      "also_noted_count": 0,
+      "llm_calls": {
+        "gemini": 0,
+        "openrouter": 0
+      },
+      "models_used": []
+    },
     {
       "ran_at": "2026-12-19T06:55:42+07:00",
       "status": "failed",
