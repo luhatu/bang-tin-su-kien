@@ -1,29 +1,25 @@
 {
   "schema_version": 2,
   "pipeline_version": "2.1.0",
-  "ran_at": "2026-12-23T06:58:38+07:00",
+  "ran_at": "2026-12-23T13:17:52+07:00",
   "status": "failed",
   "sources": {
-    "succeeded": 29,
-    "failed": 2,
+    "succeeded": 30,
+    "failed": 1,
     "skipped": 2,
     "failures": [
       {
-        "name": "VnExpress Sức khỏe",
-        "reason": "HTTP GET failed for https://vnexpress.net/rss/suc-khoe.rss: 503 Server Error: Service Unavailable for url: https://vnexpress.net/rss/suc-khoe.rss"
-      },
-      {
         "name": "WHO News",
-        "reason": "HTTP GET failed for https://www.who.int/rss-feeds/news-english.xml: 500 Server Error: Internal Server Error for url: https://www.who.int/rss-feeds/news-english.xml"
+        "reason": "not well-formed (invalid token): line 3, column 347"
       }
     ],
     "notes": [
       "The Guardian: skipped_missing_GUARDIAN_API_KEY"
     ]
   },
-  "collected_count": 382,
-  "new_articles_count": 340,
-  "filtered_articles_count": 338,
+  "collected_count": 394,
+  "new_articles_count": 358,
+  "filtered_articles_count": 356,
   "clusters_count": 0,
   "ambiguous_pairs_count": 0,
   "events_new": 0,
@@ -42,6 +38,22 @@
     "Startup check failed: no usable text generation model available; events.json preserved."
   ],
   "recent_runs": [
+    {
+      "ran_at": "2026-12-23T13:17:52+07:00",
+      "status": "failed",
+      "sources_succeeded": 30,
+      "sources_failed": 1,
+      "collected_count": 394,
+      "new_articles_count": 358,
+      "events_new": 0,
+      "events_updated": 0,
+      "also_noted_count": 0,
+      "llm_calls": {
+        "gemini": 0,
+        "openrouter": 0
+      },
+      "models_used": []
+    },
     {
       "ran_at": "2026-12-23T06:58:38+07:00",
       "status": "failed",
@@ -337,22 +349,6 @@
       "sources_failed": 0,
       "collected_count": 400,
       "new_articles_count": 370,
-      "events_new": 0,
-      "events_updated": 0,
-      "also_noted_count": 0,
-      "llm_calls": {
-        "gemini": 0,
-        "openrouter": 0
-      },
-      "models_used": []
-    },
-    {
-      "ran_at": "2026-12-16T19:04:27+07:00",
-      "status": "failed",
-      "sources_succeeded": 31,
-      "sources_failed": 0,
-      "collected_count": 388,
-      "new_articles_count": 343,
       "events_new": 0,
       "events_updated": 0,
       "also_noted_count": 0,
