@@ -1,20 +1,29 @@
 {
   "schema_version": 2,
   "pipeline_version": "2.1.0",
-  "ran_at": "2026-12-22T19:02:23+07:00",
+  "ran_at": "2026-12-23T06:58:38+07:00",
   "status": "failed",
   "sources": {
-    "succeeded": 31,
-    "failed": 0,
+    "succeeded": 29,
+    "failed": 2,
     "skipped": 2,
-    "failures": [],
+    "failures": [
+      {
+        "name": "VnExpress Sức khỏe",
+        "reason": "HTTP GET failed for https://vnexpress.net/rss/suc-khoe.rss: 503 Server Error: Service Unavailable for url: https://vnexpress.net/rss/suc-khoe.rss"
+      },
+      {
+        "name": "WHO News",
+        "reason": "HTTP GET failed for https://www.who.int/rss-feeds/news-english.xml: 500 Server Error: Internal Server Error for url: https://www.who.int/rss-feeds/news-english.xml"
+      }
+    ],
     "notes": [
       "The Guardian: skipped_missing_GUARDIAN_API_KEY"
     ]
   },
-  "collected_count": 386,
-  "new_articles_count": 351,
-  "filtered_articles_count": 350,
+  "collected_count": 382,
+  "new_articles_count": 340,
+  "filtered_articles_count": 338,
   "clusters_count": 0,
   "ambiguous_pairs_count": 0,
   "events_new": 0,
@@ -33,6 +42,22 @@
     "Startup check failed: no usable text generation model available; events.json preserved."
   ],
   "recent_runs": [
+    {
+      "ran_at": "2026-12-23T06:58:38+07:00",
+      "status": "failed",
+      "sources_succeeded": 29,
+      "sources_failed": 2,
+      "collected_count": 382,
+      "new_articles_count": 340,
+      "events_new": 0,
+      "events_updated": 0,
+      "also_noted_count": 0,
+      "llm_calls": {
+        "gemini": 0,
+        "openrouter": 0
+      },
+      "models_used": []
+    },
     {
       "ran_at": "2026-12-22T19:02:23+07:00",
       "status": "failed",
@@ -328,22 +353,6 @@
       "sources_failed": 0,
       "collected_count": 388,
       "new_articles_count": 343,
-      "events_new": 0,
-      "events_updated": 0,
-      "also_noted_count": 0,
-      "llm_calls": {
-        "gemini": 0,
-        "openrouter": 0
-      },
-      "models_used": []
-    },
-    {
-      "ran_at": "2026-12-16T13:09:54+07:00",
-      "status": "failed",
-      "sources_succeeded": 31,
-      "sources_failed": 0,
-      "collected_count": 393,
-      "new_articles_count": 355,
       "events_new": 0,
       "events_updated": 0,
       "also_noted_count": 0,
