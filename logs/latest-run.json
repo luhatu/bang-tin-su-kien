@@ -1,25 +1,20 @@
 {
   "schema_version": 2,
   "pipeline_version": "2.1.0",
-  "ran_at": "2026-12-29T20:51:44+07:00",
+  "ran_at": "2026-12-30T01:57:41+07:00",
   "status": "failed",
   "sources": {
-    "succeeded": 30,
-    "failed": 1,
+    "succeeded": 31,
+    "failed": 0,
     "skipped": 2,
-    "failures": [
-      {
-        "name": "Nature",
-        "reason": "HTTP GET failed for https://www.nature.com/nature.rss: 503 Server Error: Backend is unhealthy for url: https://www.nature.com/nature.rss"
-      }
-    ],
+    "failures": [],
     "notes": [
       "The Guardian: skipped_missing_GUARDIAN_API_KEY"
     ]
   },
-  "collected_count": 353,
-  "new_articles_count": 316,
-  "filtered_articles_count": 314,
+  "collected_count": 361,
+  "new_articles_count": 322,
+  "filtered_articles_count": 320,
   "clusters_count": 0,
   "ambiguous_pairs_count": 0,
   "events_new": 0,
@@ -38,6 +33,22 @@
     "Startup check failed: no usable text generation model available; events.json preserved."
   ],
   "recent_runs": [
+    {
+      "ran_at": "2026-12-30T01:57:41+07:00",
+      "status": "failed",
+      "sources_succeeded": 31,
+      "sources_failed": 0,
+      "collected_count": 361,
+      "new_articles_count": 322,
+      "events_new": 0,
+      "events_updated": 0,
+      "also_noted_count": 0,
+      "llm_calls": {
+        "gemini": 0,
+        "openrouter": 0
+      },
+      "models_used": []
+    },
     {
       "ran_at": "2026-12-29T20:51:44+07:00",
       "status": "failed",
@@ -333,22 +344,6 @@
       "sources_failed": 1,
       "collected_count": 394,
       "new_articles_count": 358,
-      "events_new": 0,
-      "events_updated": 0,
-      "also_noted_count": 0,
-      "llm_calls": {
-        "gemini": 0,
-        "openrouter": 0
-      },
-      "models_used": []
-    },
-    {
-      "ran_at": "2026-12-23T06:58:38+07:00",
-      "status": "failed",
-      "sources_succeeded": 29,
-      "sources_failed": 2,
-      "collected_count": 382,
-      "new_articles_count": 340,
       "events_new": 0,
       "events_updated": 0,
       "also_noted_count": 0,
