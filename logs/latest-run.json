@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "pipeline_version": "2.1.0",
-  "ran_at": "2026-12-30T01:57:41+07:00",
+  "ran_at": "2026-12-30T10:38:00+07:00",
   "status": "failed",
   "sources": {
     "succeeded": 31,
@@ -12,9 +12,9 @@
       "The Guardian: skipped_missing_GUARDIAN_API_KEY"
     ]
   },
-  "collected_count": 361,
-  "new_articles_count": 322,
-  "filtered_articles_count": 320,
+  "collected_count": 363,
+  "new_articles_count": 330,
+  "filtered_articles_count": 329,
   "clusters_count": 0,
   "ambiguous_pairs_count": 0,
   "events_new": 0,
@@ -33,6 +33,22 @@
     "Startup check failed: no usable text generation model available; events.json preserved."
   ],
   "recent_runs": [
+    {
+      "ran_at": "2026-12-30T10:38:00+07:00",
+      "status": "failed",
+      "sources_succeeded": 31,
+      "sources_failed": 0,
+      "collected_count": 363,
+      "new_articles_count": 330,
+      "events_new": 0,
+      "events_updated": 0,
+      "also_noted_count": 0,
+      "llm_calls": {
+        "gemini": 0,
+        "openrouter": 0
+      },
+      "models_used": []
+    },
     {
       "ran_at": "2026-12-30T01:57:41+07:00",
       "status": "failed",
@@ -328,22 +344,6 @@
       "sources_failed": 1,
       "collected_count": 383,
       "new_articles_count": 348,
-      "events_new": 0,
-      "events_updated": 0,
-      "also_noted_count": 0,
-      "llm_calls": {
-        "gemini": 0,
-        "openrouter": 0
-      },
-      "models_used": []
-    },
-    {
-      "ran_at": "2026-12-23T13:17:52+07:00",
-      "status": "failed",
-      "sources_succeeded": 30,
-      "sources_failed": 1,
-      "collected_count": 394,
-      "new_articles_count": 358,
       "events_new": 0,
       "events_updated": 0,
       "also_noted_count": 0,
